@@ -48,11 +48,17 @@
       background: rgba(245,243,238,0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 64px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 48px;
-      height: 64px;
     }
 
     .nav-logo {
@@ -85,6 +91,7 @@
     }
 
     .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--green-mid); font-weight: 500; }
 
     .nav-cta {
       font-size: 13px;
@@ -99,6 +106,71 @@
     }
 
     .nav-cta:hover { background: #daefc8; }
+
+    /* HAMBURGER */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* MOBILE MENU */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: rgba(245,243,238,0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 24px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      font-size: 16px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-mobile a:last-of-type { border-bottom: none; }
+    .nav-mobile a.active { color: var(--green-mid); font-weight: 500; }
+
+    .nav-mobile-cta {
+      margin-top: 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff !important;
+      background: var(--green-mid);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px !important;
+      text-align: center;
+      border-bottom: none !important;
+    }
 
     /* HERO */
     .hero {
@@ -409,15 +481,22 @@
     @media (max-width: 768px) {
       nav { padding: 0 24px; }
       .nav-links { display: none; }
-      .hero { padding: 64px 24px; }
-      .hero h1 { font-size: 36px; }
-      .section { padding: 52px 24px; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero { padding: 52px 24px 48px; }
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 16px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .hero-actions a { width: 100%; text-align: center; }
+      .section { padding: 48px 24px; }
+      .section h2 { font-size: 26px; }
       .services-grid { grid-template-columns: 1fr; }
       .service { border-right: none; border-bottom: 1px solid var(--border); }
       .service:last-child { border-bottom: none; }
       .steps-grid { grid-template-columns: 1fr; gap: 28px; }
       .diff-grid { grid-template-columns: 1fr; }
       .diff-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .diff-card:last-child { border-bottom: none; }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
       footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
     }
@@ -426,21 +505,32 @@
 <body>
 
   <nav>
-    <a class="nav-logo" href="index.html">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="16" cy="16" r="13" stroke="#3B6D11" stroke-width="1.5" fill="none"/>
-        <path d="M16 7 C22 7, 26 11, 25 17 C24 22, 19 25, 14 23" stroke="#3B6D11" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <path d="M12 21 L14 23 L11 25" stroke="#3B6D11" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="nav-logo-text">Autonomic Partners</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="thinking.html">Thinking</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-    <a class="nav-cta" href="#contact">Start a conversation</a>
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="13" stroke="#3B6D11" stroke-width="1.5" fill="none"/>
+          <path d="M16 7 C22 7, 26 11, 25 17 C24 22, 19 25, 14 23" stroke="#3B6D11" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M12 21 L14 23 L11 25" stroke="#3B6D11" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="nav-logo-text">Autonomic Partners</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="thinking.html">Thinking</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">Start a conversation</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="thinking.html">Thinking</a>
+    <a href="about.html">About</a>
+    <a href="#contact" class="nav-mobile-cta" onclick="closeMenu()">Start a conversation</a>
+  </div>
 
   <main>
 
@@ -561,5 +651,18 @@
     <p>Operational automation for growing, owner-operated businesses · Indianapolis, IN</p>
   </footer>
 
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('nav-mobile');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+  </script>
 </body>
 </html>
