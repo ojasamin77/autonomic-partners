@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Autonomic Partners</title>
+  <meta name="description" content="Autonomic Partners is an AI automation consulting firm based in Indianapolis, IN. We build working systems, not documents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #27500A;
+      --green-mid: #3B6D11;
+      --green-strong: #639922;
+      --green-light: #C0DD97;
+      --green-pale: #EAF3DE;
+      --text: #1a1a18;
+      --text-muted: #5a5a56;
+      --text-faint: #9a9a94;
+      --border: rgba(0,0,0,0.1);
+      --border-mid: rgba(0,0,0,0.15);
+      --surface: #ffffff;
+      --white: #f5f3ee;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245,243,238,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      height: 64px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--green-mid); font-weight: 500; }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--green-mid);
+      background: var(--green-pale);
+      border: 1px solid var(--green-light);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .nav-cta:hover { background: #daefc8; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green-mid);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* ABOUT HERO */
+    .about-hero {
+      padding: 88px 48px 80px;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-hero-left h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 40px;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    .about-hero-left p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .about-hero-left p:last-child { margin-bottom: 0; }
+
+    /* BELIEF CARDS */
+    .about-hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .belief {
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .belief:last-child { border-bottom: none; }
+
+    .belief h4 {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .belief p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* VALUES SECTION */
+    .values-section {
+      padding: 72px 48px;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .values-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .values-section .section-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.65;
+      margin-bottom: 44px;
+      font-weight: 300;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .value {
+      padding: 32px;
+      background: var(--white);
+    }
+
+    .value-num {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green-mid);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .value h3 {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .value p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* CTA STRIP */
+    .cta-strip {
+      padding: 64px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .cta-strip-left h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .cta-strip-left p {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .btn-primary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--green-mid);
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--green-dark); }
+
+    footer {
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    footer p { font-size: 12px; color: var(--text-faint); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .about-hero { grid-template-columns: 1fr; gap: 40px; padding: 52px 24px 48px; }
+      .about-hero-left h1 { font-size: 30px; }
+      .values-section { padding: 52px 24px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .cta-strip { flex-direction: column; align-items: flex-start; padding: 52px 24px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="13" stroke="#3B6D11" stroke-width="1.5" fill="none"/>
+        <path d="M16 7 C22 7, 26 11, 25 17 C24 22, 19 25, 14 23" stroke="#3B6D11" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M12 21 L14 23 L11 25" stroke="#3B6D11" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nav-logo-text">Autonomic Partners</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="thinking.html">Thinking</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+    <a class="nav-cta" href="index.html#contact">Start a conversation</a>
+  </nav>
+
+  <main>
+
+    <div class="about-hero">
+      <div class="about-hero-left">
+        <div class="section-label">About</div>
+        <h1>We come in, build the thing, and make sure it runs without us.</h1>
+        <p>Autonomic Partners is an AI automation consulting firm. We work with established businesses that have outgrown their operations — companies that are profitable, lean, and increasingly dependent on a small number of people to hold everything together.</p>
+        <p>We don't deliver strategy documents. We build working systems: automations, integrations, and AI agents that reduce manual work, eliminate redundancy, and make your operations less fragile. Then we hand them off so you own them.</p>
+        <p>We're selective about who we work with. Not because we're precious about it, but because the work requires us to get close to your operations — and that only works when there's real trust and a real problem worth solving.</p>
+      </div>
+      <div class="about-hero-right">
+        <div class="belief">
+          <h4>What we believe</h4>
+          <p>Most businesses are more operationally fragile than they appear. Revenue hides a lot. The goal isn't to add more software — it's to build systems that make the business less dependent on any single person, including the founder.</p>
+        </div>
+        <div class="belief">
+          <h4>How we work</h4>
+          <p>Engagements start with a systems audit. We learn before we build. Every recommendation comes with an implementation plan, and we don't consider the work done until the systems are running and your team owns them.</p>
+        </div>
+        <div class="belief">
+          <h4>Where we're based</h4>
+          <p>Indianapolis, IN. We work with businesses across the US.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="values-section">
+      <div class="section-label">How we think</div>
+      <h2>The principles behind the work</h2>
+      <p class="section-sub">A few things we've learned from being inside enough businesses to see what actually matters.</p>
+      <div class="values-grid">
+        <div class="value">
+          <span class="value-num">01</span>
+          <h3>Understand before you build</h3>
+          <p>The most expensive mistake in automation is automating the wrong thing. We spend more time learning than most clients expect — because it saves everyone from fixing the wrong problem.</p>
+        </div>
+        <div class="value">
+          <span class="value-num">02</span>
+          <h3>Systems over heroics</h3>
+          <p>A business that depends on a single person's knowledge or effort isn't scalable — it's fragile. Real leverage comes from replacing heroics with repeatable systems that anyone can run.</p>
+        </div>
+        <div class="value">
+          <span class="value-num">03</span>
+          <h3>Honest about fit</h3>
+          <p>We'd rather tell you we're not the right fit than take an engagement we can't deliver on. If there's a better path forward than working with us, we'll say so.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-strip">
+      <div class="cta-strip-left">
+        <h2>Think we might be a fit?</h2>
+        <p>Start a conversation. We'll tell you honestly either way.</p>
+      </div>
+      <a class="btn-primary" href="index.html#contact">Talk to us about your operations</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Autonomic Partners</p>
+    <p>Operational automation for growing, owner-operated businesses · Indianapolis, IN</p>
+  </footer>
+
+</body>
+</html>

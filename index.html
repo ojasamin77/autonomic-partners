@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomic Partners — AI Automation Consulting</title>
+  <meta name="description" content="We turn founder-driven growth into systems that run on their own. AI automation consulting based in Indianapolis, IN." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #27500A;
+      --green-mid: #3B6D11;
+      --green-strong: #639922;
+      --green-light: #C0DD97;
+      --green-pale: #EAF3DE;
+      --green-bg: #173404;
+      --text: #1a1a18;
+      --text-muted: #5a5a56;
+      --text-faint: #9a9a94;
+      --border: rgba(0,0,0,0.1);
+      --border-mid: rgba(0,0,0,0.15);
+      --surface: #ffffff;
+      --white: #f5f3ee;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245,243,238,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      height: 64px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo svg { flex-shrink: 0; }
+
+    .nav-logo-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--green-mid);
+      background: var(--green-pale);
+      border: 1px solid var(--green-light);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .nav-cta:hover { background: #daefc8; }
+
+    /* HERO */
+    .hero {
+      padding: 96px 48px 88px;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green-mid);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 52px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green-mid);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--green-mid);
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--green-dark); }
+
+    .btn-secondary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid var(--border-mid);
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-secondary:hover { color: var(--text); border-color: rgba(0,0,0,0.25); }
+
+    /* SECTIONS */
+    .section {
+      padding: 72px 48px;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 34px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.65;
+      margin-bottom: 44px;
+      font-weight: 300;
+    }
+
+    /* SERVICES GRID */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .service {
+      padding: 32px;
+      border-right: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .service:last-child { border-right: none; }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--green-pale);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .service h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .service p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* STEPS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .step { display: flex; gap: 16px; }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green-mid);
+      min-width: 20px;
+      padding-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step h4 {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* DIFF */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .diff-card {
+      padding: 36px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+    }
+
+    .diff-card.highlighted {
+      background: var(--green-pale);
+      border-right: none;
+    }
+
+    .diff-card-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-faint);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .diff-card.highlighted .diff-card-label { color: var(--green-mid); }
+
+    .diff-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .diff-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--border-mid);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .diff-card.highlighted .diff-dot { background: var(--green-strong); }
+
+    .diff-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .diff-card.highlighted .diff-item p { color: var(--green-dark); }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .contact-left p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 10px; }
+
+    .contact-item {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .contact-item strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .form { display: flex; flex-direction: column; gap: 12px; }
+
+    .form input,
+    .form textarea {
+      width: 100%;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      padding: 11px 14px;
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form input:focus,
+    .form textarea:focus { border-color: var(--green-strong); }
+
+    .form input::placeholder,
+    .form textarea::placeholder { color: var(--text-faint); }
+
+    .form textarea { height: 120px; resize: vertical; }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    footer p { font-size: 12px; color: var(--text-faint); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 64px 24px; }
+      .hero h1 { font-size: 36px; }
+      .section { padding: 52px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service { border-right: none; border-bottom: 1px solid var(--border); }
+      .service:last-child { border-bottom: none; }
+      .steps-grid { grid-template-columns: 1fr; gap: 28px; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .diff-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="13" stroke="#3B6D11" stroke-width="1.5" fill="none"/>
+        <path d="M16 7 C22 7, 26 11, 25 17 C24 22, 19 25, 14 23" stroke="#3B6D11" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M12 21 L14 23 L11 25" stroke="#3B6D11" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nav-logo-text">Autonomic Partners</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="thinking.html">Thinking</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Start a conversation</a>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <h1>You've built something that works.<br>But it still <em>depends on you.</em></h1>
+      <p>If your business can't run without you, it can't scale. We turn founder-driven growth into systems that run on their own.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#contact">Talk to us about your operations</a>
+        <a class="btn-secondary" href="#how">See how it works</a>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-label">Services</div>
+      <h2>What we do</h2>
+      <p class="section-sub">We come in, understand your operations deeply, and build automations that actually work. No slide decks. No strategy documents that collect dust.</p>
+      <div class="services-grid">
+        <div class="service">
+          <div class="service-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="2" rx="1" fill="#3B6D11"/><rect x="2" y="7" width="8" height="2" rx="1" fill="#3B6D11"/><rect x="2" y="11" width="10" height="2" rx="1" fill="#3B6D11"/></svg>
+          </div>
+          <h3>Systems audit</h3>
+          <p>We map what you have, identify what's load-bearing, and find what can be cut. Most businesses are surprised by what they discover. This is always where we start.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="4" cy="8" r="2" fill="#3B6D11"/><circle cx="12" cy="4" r="2" fill="#3B6D11"/><circle cx="12" cy="12" r="2" fill="#3B6D11"/><line x1="6" y1="7" x2="10" y2="5" stroke="#3B6D11" stroke-width="1.2"/><line x1="6" y1="9" x2="10" y2="11" stroke="#3B6D11" stroke-width="1.2"/></svg>
+          </div>
+          <h3>Automation build</h3>
+          <p>Working systems, not recommendations. We build workflows, integrations, and AI agents that run without someone babysitting them — and hand them off so your team owns them.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2 L8 14 M4 6 L8 2 L12 6" stroke="#3B6D11" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <h3>Ongoing optimization</h3>
+          <p>Automation isn't a one-time project. We offer retainer engagements for businesses that want a partner to monitor, improve, and expand their systems as they grow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-label">How it works</div>
+      <h2>From first call to working system</h2>
+      <p class="section-sub">Three steps. No drawn-out discovery phases or endless scoping documents. We move fast because we can actually build.</p>
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <h4>Understand your operations</h4>
+            <p>One or two working sessions. We learn your systems, your bottlenecks, and what your team is doing manually that shouldn't require a human at all.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <h4>Build the roadmap</h4>
+            <p>A prioritized plan: what to automate first, what tools to consolidate, what's load-bearing and shouldn't be touched. Honest about tradeoffs.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <h4>Deliver working systems</h4>
+            <p>Not a document. Actual automations running in your environment, tested, and handed off so your team can own and maintain them without us.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Why Autonomic</div>
+      <h2>We don't advise from the outside.<br>We build from the inside.</h2>
+      <p class="section-sub">Most consulting engagements end with a document. We think that's a broken model.</p>
+      <div class="diff-grid">
+        <div class="diff-card">
+          <div class="diff-card-label">Most consultants</div>
+          <div class="diff-item"><div class="diff-dot"></div><p>Deliver recommendations and leave when the engagement ends</p></div>
+          <div class="diff-item"><div class="diff-dot"></div><p>Have no stake in whether the work actually gets implemented</p></div>
+          <div class="diff-item"><div class="diff-dot"></div><p>Optimize for billable hours, not outcomes</p></div>
+          <div class="diff-item"><div class="diff-dot"></div><p>Tell you what to fix</p></div>
+        </div>
+        <div class="diff-card highlighted">
+          <div class="diff-card-label">Autonomic Partners</div>
+          <div class="diff-item"><div class="diff-dot"></div><p>Build working systems and stay through optimization</p></div>
+          <div class="diff-item"><div class="diff-dot"></div><p>Are selective about who we work with — we have skin in the game</p></div>
+          <div class="diff-item"><div class="diff-dot"></div><p>Measure success by whether your operations run better, not hours logged</p></div>
+          <div class="diff-item"><div class="diff-dot"></div><p>Fix it</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <div class="section-label">Contact</div>
+          <h2>Let's talk about your operations</h2>
+          <p>If you're running a business that depends too much on you, facing an operational transition, or just know something needs to change but aren't sure what — start a conversation. We'll tell you honestly whether we can help.</p>
+          <div class="contact-details">
+            <div class="contact-item"><strong>Email</strong> — hello@autonomicpartners.com</div>
+            <div class="contact-item"><strong>Based in</strong> — Indianapolis, IN</div>
+          </div>
+        </div>
+        <div class="form">
+          <input type="text" placeholder="Your name" />
+          <input type="text" placeholder="Company" />
+          <input type="email" placeholder="Email" />
+          <textarea placeholder="What's the situation? (optional)"></textarea>
+          <button class="btn-primary" style="width:100%; text-align:center;">Send</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Autonomic Partners</p>
+    <p>Operational automation for growing, owner-operated businesses · Indianapolis, IN</p>
+  </footer>
+
+</body>
+</html>
